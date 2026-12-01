@@ -1,0 +1,76 @@
+================================================================================
+GUÍA DE INSTALACIÓN Y EJECUCIÓN - SISTEMA DE INVENTARIO TRONIX
+================================================================================
+
+PASO 1: DESCARGAR E INSTALAR LOS PROGRAMAS NECESARIOS
+
+1.1. Python (Lenguaje de programación)
+1. Entra a: https://www.python.org/downloads/
+2. Haz clic en "Download Python" y abre el instalador descargado.
+3. MUY IMPORTANTE: Antes de dar clic en instalar, marca la casilla inferior
+   que dice "Add python.exe to PATH".
+4. Haz clic en "Install Now" y espera a que termine.
+
+1.2. Visual Studio Code (Editor de código)
+1. Entra a: https://code.visualstudio.com/
+2. Descarga el instalador para Windows, ábrelo y dale a "Siguiente" hasta finalizar.
+3. Abre Visual Studio Code, presiona Ctrl + Shift + X (ícono de 4 cuadritos a la izquierda),
+   busca "Python" (publicada por Microsoft) y haz clic en "Install".
+
+1.3. PostgreSQL (Base de datos)
+1. Entra a: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
+2. Descarga e instala la versión más reciente para Windows x86-64.
+3. Durante la instalación:
+   - Deja marcadas todas las casillas (PostgreSQL Server y pgAdmin 4).
+   - Crea una contraseña para el usuario "postgres" y ANÓTALA (la usarás adelante).
+   - Deja el puerto por defecto en: 5432.
+   - Al finalizar, desmarca "Stack Builder" y haz clic en "Finish".
+
+--------------------------------------------------------------------------------
+PASO 2: CREAR E INICIALIZAR LA BASE DE DATOS (pgAdmin 4)
+
+1. Busca "pgAdmin 4" en el menú Inicio de Windows y ábrelo.
+2. En el panel izquierdo, haz clic en la flecha junto a "Servers" y luego doble clic
+   en "PostgreSQL". Ingresa la contraseña que creaste en el Paso 1.3.
+3. Haz clic derecho sobre "Databases" -> "Create" -> "Database...".
+4. Escribe el nombre de tu base de datos (ejemplo: inventario_tronix) y haz clic en "Save".
+5. Haz clic derecho sobre tu nueva base de datos (inventario_tronix) y selecciona "Query Tool".
+6. En el editor SQL de la derecha, haz clic en el ícono de carpeta amarilla (Abrir archivo,
+   o presiona Ctrl + O) y selecciona el archivo "Ejemplo_BD.sql".
+7. IMPORTANTE:
+   - Borra o selecciona TODO EXCEPTO las primeras 6 líneas (donde dice CREATE DATABASE...),
+     ya que acabas de crear la base de datos manualmente.
+   - Baja hasta el final del archivo SQL y cambia "usuario_nuevo", "contraseña_nueva" y
+     "Nombre_BaseDeDatos" por los datos que prefieras (o usa "postgres" en el Paso 3).
+8. Presiona el botón de Play (o tecla F5) para crear todas las tablas y funciones.
+   Debe aparecer un mensaje verde abajo diciendo "Query returned successfully".
+
+--------------------------------------------------------------------------------
+PASO 3: CONFIGURAR EL PROYECTO EN VISUAL STUDIO CODE
+
+1. Abre Visual Studio Code. Ve al menú superior: File -> Open Folder... y selecciona
+   la carpeta principal del proyecto.
+2. Si aparece una barra azul arriba diciendo "Restricted Mode", haz clic en "Manage"
+   y luego en el botón azul "Trust" para permitir ejecutar código y abrir la terminal.
+3. En el panel izquierdo (Explorer), busca el archivo ".env.example":
+   - Haz clic derecho sobre él -> "Rename" (Cambiar nombre) y déjalo como: .env
+   - Ábrelo y coloca los datos de tu base de datos (guarda con Ctrl + S):
+
+     TRONIX_DB_HOST=localhost
+     TRONIX_DB_NAME=inventario_tronix
+     TRONIX_DB_USER=postgres
+     TRONIX_DB_PASSWORD=LA_CONTRASEÑA_QUE_CREASTE_EN_POSTGRES
+     TRONIX_DB_PORT=5432
+
+--------------------------------------------------------------------------------
+PASO 4: INSTALAR LIBRERÍAS Y EJECUTAR EL SISTEMA
+
+1. En Visual Studio Code, abre la terminal presionando Ctrl + Ñ
+   (o menú superior: Terminal -> New Terminal).
+2. Copia y pega este comando en la terminal y presiona Enter:
+
+   pip install flet psycopg2-binary argon2-cffi python-dotenv reportlab
+
+3. Espera a que termine la instalación.
+4. Haz clic sobre el archivo "Interfaz_InventarioTRONIX.py" en el panel izquierdo y
+   presiona el botón de Play (triángulo arriba a la derecha) para iniciar el sistema.
