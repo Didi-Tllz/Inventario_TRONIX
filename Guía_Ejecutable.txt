@@ -1,0 +1,82 @@
+================================================================================
+GUÍA PARA GENERAR EL EJECUTABLE (.EXE) - SISTEMA DE INVENTARIO TRONIX
+================================================================================
+
+Esta guía explica cómo convertir el código Python en una aplicación ejecutable
+de Windows (.exe) para abrir el sistema directamente con doble clic sin
+necesidad de usar Visual Studio Code.
+
+REQUISITO PREVIO EN EL CÓDIGO:
+Asegúrate de que al inicio del archivo "Interfaz_InventarioTRONIX.py" la ruta
+base esté configurada con "sys.frozen" para que encuentre los archivos externos
+al ejecutarse como .exe:
+
+    import os
+    import sys
+    from dotenv import load_dotenv
+    BASE_DIR = os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__))
+    load_dotenv(dotenv_path=os.path.join(BASE_DIR, ".env"))
+
+--------------------------------------------------------------------------------
+PASO 1: PREPARAR UN ENTORNO VIRTUAL LIMPIO
+--------------------------------------------------------------------------------
+Se recomienda crear un entorno virtual limpio en una ruta corta (como C:\)
+para evitar que el ejecutable incluya librerías innecesarias y prevenir errores
+de rutas largas en Windows.
+
+1. Abre la terminal en Visual Studio Code (Ctrl + Ñ) dentro de la carpeta
+   del proyecto.
+2. Ejecuta este comando para crear el entorno virtual limpio:
+
+   python -m venv C:\venv_tronix
+
+3. Instala únicamente las librerías necesarias del proyecto (incluyendo
+   "flet-desktop" para la ventana nativa y "pyinstaller" para compilar):
+
+   C:\venv_tronix\Scripts\pip.exe install flet flet-desktop psycopg2-binary argon2-cffi python-dotenv reportlab pyinstaller pillow
+
+--------------------------------------------------------------------------------
+PASO 2: GENERAR EL EJECUTABLE (.EXE)
+--------------------------------------------------------------------------------
+1. En la misma terminal (asegurándote de estar dentro de la carpeta donde se
+   encuentra "Interfaz_InventarioTRONIX.py" y la carpeta "Recursos"), ejecuta:
+
+   C:\venv_tronix\Scripts\pyinstaller.exe --noconsole --onedir --clean --name="Inventario_TRONIX" --icon="Recursos/Tronix_1.png" --collect-all flet --collect-all flet_desktop Interfaz_InventarioTRONIX.py
+
+2. Espera unos segundos a que finalice (el mensaje final dirá:
+   "Building COLLECT COLLECT-00.toc completed successfully.").
+3. Se crearán las carpetas "build", "dist" y un archivo ".spec".
+
+--------------------------------------------------------------------------------
+PASO 3: ARMAR LA CARPETA FINAL DE LA APLICACIÓN
+--------------------------------------------------------------------------------
+1. Entra a la carpeta recién creada: dist\Inventario_TRONIX\
+   Ahí encontrarás el archivo "Inventario_TRONIX.exe" y la carpeta "_internal".
+2. Copia y pega dentro de dist\Inventario_TRONIX\ los siguientes 3 elementos
+   de tu proyecto:
+   - La carpeta "Recursos" (con "Tronix_1.png" adentro)
+   - La carpeta "Solicitudes" (donde se guardarán los PDFs)
+   - Tu archivo ".env" (ya configurado con los datos de tu base de datos)
+
+   La estructura final dentro de "Inventario_TRONIX" debe verse así:
+
+   Inventario_TRONIX/
+   ├── _internal/               (generada por PyInstaller - NO borrar ni mover)
+   ├── Recursos/
+   ├── Solicitudes/
+   ├── .env
+   └── Inventario_TRONIX.exe
+
+3. IMPORTANTE: Nunca separes "Inventario_TRONIX.exe" de la carpeta "_internal",
+   "Recursos", "Solicitudes" ni ".env"; siempre deben estar juntos en la
+   misma carpeta.
+
+--------------------------------------------------------------------------------
+PASO 4: CREAR ACCESO DIRECTO EN EL ESCRITORIO Y LIMPIEZA
+--------------------------------------------------------------------------------
+1. Puedes mover toda la carpeta "Inventario_TRONIX" a la ubicación definitiva
+   que prefieras (por ejemplo, en C:\ o Documentos).
+2. Haz clic derecho sobre "Inventario_TRONIX.exe" -> "Mostrar más opciones" ->
+   "Enviar a" -> "Escritorio (crear acceso directo)".
+3. (Opcional) Para liberar espacio, puedes borrar las carpetas temporales
+   "build", "dist", el archivo ".spec" y la carpeta "C:\venv_tronix".
