@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.vscode/
+Solicitudes/*.pdf
+__pycache__/
+*.pyc
+venv/
+.venv/

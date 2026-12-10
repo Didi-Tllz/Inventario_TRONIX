@@ -1,0 +1,6 @@
+C:\venv_tronix\Scripts\pyinstaller.exe --noconsole --onedir --clean --name="Inventario_TRONIX" --icon="Recursos/IconoTronix.ico" --collect-all flet --collect-all flet_desktop Interfaz_General.py
+
+
+C:\venv_tronix\Scripts\pyinstaller.exe --noconsole --onedir --clean --name="Inventario_Celdas" --icon="Recursos/IconoCeldas.ico" --collect-all flet --collect-all flet_desktop Inventario_Celdas.py
+
+

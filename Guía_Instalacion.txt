@@ -1,0 +1,70 @@
+================================================================================
+GUÍA DE INSTALACIÓN Y EJECUCIÓN - SISTEMA DE INVENTARIOS TRONIX
+================================================================================
+
+PASO 1: DESCARGAR Y DESCOMPRIMIR EL SISTEMA
+
+1. Entra al repositorio de GitHub y ve a la sección "Releases" (a la derecha).
+2. Descarga el archivo comprimido (.zip) de la versión más reciente.
+3. Haz clic derecho sobre el archivo descargado -> "Extraer todo..." y guarda
+   la carpeta en una ubicación fija (por ejemplo, en C:\ o Documentos).
+
+--------------------------------------------------------------------------------
+PASO 2: DESCARGAR E INSTALAR POSTGRESQL (BASE DE DATOS)
+
+1. Entra a: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
+2. Descarga e instala la versión más reciente para Windows x86-64.
+3. Durante la instalación:
+   - Deja marcadas todas las casillas (PostgreSQL Server y pgAdmin 4).
+   - Crea una contraseña para el usuario "postgres" y ANÓTALA (la usarás adelante).
+   - Deja el puerto por defecto en: 5432.
+   - Al finalizar, desmarca "Stack Builder" y haz clic en "Finish".
+
+--------------------------------------------------------------------------------
+PASO 3: CREAR E INICIALIZAR LA BASE DE DATOS (pgAdmin 4)
+
+1. Busca "pgAdmin 4" en el menú Inicio de Windows y ábrelo.
+2. En el panel izquierdo, haz clic en la flecha junto a "Servers" y luego doble clic
+   en "PostgreSQL". Ingresa la contraseña que creaste en el Paso 1.
+3. Haz clic derecho sobre "Databases" -> "Create" -> "Database...".
+4. Escribe el nombre de tu base de datos (ejemplo: inventario_tronix) y haz clic en "Save".
+5. Haz clic derecho sobre tu nueva base de datos (inventario_tronix) y selecciona "Query Tool".
+6. En el editor SQL de la derecha, haz clic en el ícono de carpeta amarilla (Abrir archivo,
+   o presiona Ctrl + O) y selecciona el archivo "Ejemplo_BD_Inventarios.sql".
+7. IMPORTANTE:
+   - Borra o selecciona TODO EXCEPTO las primeras 6 líneas (donde dice CREATE DATABASE...),
+     ya que acabas de crear la base de datos manualmente.
+   - Baja hasta el final del archivo SQL y cambia "usuario_nuevo", "contraseña_nueva" y
+     "Nombre_BaseDeDatos" por los datos que prefieras (o usa "postgres" en el Paso 3).
+8. Presiona el botón de Play (o tecla F5) para crear todas las tablas y funciones.
+   Debe aparecer un mensaje verde abajo diciendo "Query returned successfully".
+
+--------------------------------------------------------------------------------
+PASO 4: CONECTAR Y EJECUTAR LOS SISTEMAS (.EXE)
+
+1. Entra a la carpeta extraída del sistema (donde están los archivos .exe).
+2. Busca el archivo ".env.example":
+   - Haz clic derecho sobre él -> "Cambiar nombre" (Rename) y déjalo exactamente como: .env
+   - Haz clic derecho sobre ".env" -> "Abrir con" -> "Bloc de notas".
+   - Coloca los datos de tu base de datos y guarda (Archivo -> Guardar o Ctrl + S):
+
+     TRONIX_DB_HOST=localhost
+     TRONIX_DB_NAME=inventario_tronix
+     TRONIX_DB_USER=postgres
+     TRONIX_DB_PASSWORD=LA_CONTRASEÑA_QUE_CREASTE_EN_POSTGRES
+     TRONIX_DB_PORT=5432
+
+3. REGLA MUY IMPORTANTE DE CARPETAS:
+   Nunca saques ni separes los archivos "Inventario_TRONIX.exe" e
+   "Inventario_Celdas.exe" de esta carpeta. Siempre deben permanecer junto a
+   las carpetas "_internal", "Recursos", "Solicitudes", "Solicitudes_Celdas"
+   y el archivo ".env".
+
+4. CREAR ACCESOS DIRECTOS EN EL ESCRITORIO:
+   - Haz clic derecho sobre "Inventario_TRONIX.exe" -> "Mostrar más opciones" ->
+     "Enviar a" -> "Escritorio (crear acceso directo)".
+   - Repite lo mismo con "Inventario_Celdas.exe".
+
+5. ¡Listo! Ya puedes abrir cualquiera de los dos sistemas dando doble clic en
+   su acceso directo del escritorio. (Si Windows Defender muestra una alerta la
+   primera vez, haz clic en "Más información" -> "Ejecutar de todas formas").
