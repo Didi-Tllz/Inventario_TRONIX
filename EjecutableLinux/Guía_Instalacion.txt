@@ -1,0 +1,91 @@
+================================================================================
+GUÍA DE INSTALACIÓN Y EJECUCIÓN EN RASPBERRY PI (LINUX)
+SISTEMA DE INVENTARIO TRONIX + INVENTARIO DE CELDAS
+================================================================================
+
+PASO 1: ACTUALIZAR EL SISTEMA E INSTALAR POSTGRESQL Y PYTHON
+--------------------------------------------------------------------------------
+1. En la Raspberry Pi, abre la terminal (ícono negro ">_" en la barra superior).
+2. Copia y pega este comando para actualizar e instalar PostgreSQL, Python y
+   las librerías necesarias para que Flet abra ventanas gráficas:
+
+   sudo apt update
+   sudo apt install postgresql postgresql-contrib libpq-dev python3-venv python3-pip libmpv-dev libmpv2 -y
+
+--------------------------------------------------------------------------------
+PASO 2: DESCARGAR EL PROYECTO E INSTALAR FLET
+--------------------------------------------------------------------------------
+1. Descarga el proyecto desde GitHub con el siguiente comando:
+
+   git clone https://github.com/Didi-Tllz/Inventario_TRONIX.git
+   cd Inventario_TRONIX
+
+   (Nota: Si descargaste el archivo .zip manualmente, descomprímelo, abre la
+   terminal dentro de esa carpeta y continúa desde el punto 2).
+
+2. Crea un entorno virtual de Python y actívalo:
+
+   python3 -m venv venv
+   source venv/bin/activate
+
+3. Instala Flet y todas las librerías del sistema:
+
+   pip install flet flet-desktop psycopg2-binary argon2-cffi python-dotenv reportlab
+
+--------------------------------------------------------------------------------
+PASO 3: CREAR E INICIALIZAR LA BASE DE DATOS
+--------------------------------------------------------------------------------
+1. Asigna una contraseña al usuario "postgres" (cambia 'tu_clave' por la que
+   prefieras y anótala):
+
+   sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'tu_clave';"
+
+2. Crea la base de datos vacía:
+
+   sudo -u postgres psql -c "CREATE DATABASE inventario_tronix;"
+
+3. IMPORTANTE: Abre el archivo "Ejemplo_BD_Inventarios.sql" (con clic derecho ->
+   Editor de texto, o en terminal con: nano Ejemplo_BD_Inventarios.sql), borra las
+   primeras 6 líneas donde dice "CREATE DATABASE..." y guarda los cambios.
+
+4. Carga todas las tablas, funciones y registros iniciales en la base de datos:
+
+   sudo -u postgres psql -d inventario_tronix -f Ejemplo_BD_Inventarios.sql
+
+--------------------------------------------------------------------------------
+PASO 4: CONFIGURAR CREDENCIALES (.env)
+--------------------------------------------------------------------------------
+1. Crea el archivo ".env" copiando el archivo de ejemplo:
+
+   cp .env.example .env
+
+2. Ábrelo para editarlo:
+
+   nano .env
+
+3. Coloca los datos de tu base de datos local (guarda con Ctrl + O -> Enter,
+   y sal del editor con Ctrl + X):
+
+   TRONIX_DB_HOST=localhost
+   TRONIX_DB_NAME=inventario_tronix
+   TRONIX_DB_USER=postgres
+   TRONIX_DB_PASSWORD=tu_clave
+   TRONIX_DB_PORT=5432
+
+--------------------------------------------------------------------------------
+PASO 5: EJECUTAR LOS SISTEMAS
+--------------------------------------------------------------------------------
+Cada vez que quieras abrir alguno de los dos programas en la Raspberry Pi:
+
+1. Abre la terminal dentro de la carpeta del proyecto y activa el entorno:
+
+   cd ~/Inventario_TRONIX
+   source venv/bin/activate
+
+2. Para abrir el Inventario General TRONIX, ejecuta:
+
+   python Interfaz_General.py
+
+3. Para abrir el Inventario de Celdas, ejecuta:
+
+   python Inventario_Celdas.py
